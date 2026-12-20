@@ -1,0 +1,147 @@
+.form-card {
+  max-width: 820px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.field-group {
+  margin-bottom: 18px;
+}
+
+.field-group input[type="text"],
+.field-group input[type="email"],
+.field-group input[type="number"],
+.field-group select,
+.field-group textarea {
+  width: 100%;
+  margin-bottom: 4px;
+  padding: 10px 12px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  
+  transition: background-color 120ms ease, border-color 120ms ease;
+}
+
+.field-group .is-focused {
+  background: #fffdf0;
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.field-group .input-error,
+.field-group.has-error {
+  border-color: #b42318;
+  background: #fff1ef;
+}
+
+.field-group .input-valid {
+  border-color: #166534;
+  background: #f0fdf4;
+}
+
+.hint {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+}
+
+.error-msg {
+  min-height: 1.2em;
+  margin: 4px 0 0;
+  color: #b42318;
+  font-size: 0.88rem;
+  font-weight: 750;
+}
+
+.radio-fieldset {
+  margin: 0 0 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.radio-fieldset legend {
+  padding: 0 6px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.radio-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 6px;
+}
+
+.choice-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 0;
+  font-weight: 650;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.choice-label input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--green);
+}
+
+.checkbox-group {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.form-banner {
+  display: none;
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius:12px;
+  font-weight: 750;
+}
+
+.form-banner.show-error {
+  display: block;
+  background: #ffb3a2;
+  color: var(--ink);
+}
+
+.form-banner.show-success {
+  display: block;
+  background: #bff5df;
+  color: var(--ink);
+}
+
+.summary-preview {
+  max-width: 820px;
+  background: #f6fde8;
+}
+
+.summary-list {
+  margin: 12px 0 0;
+  padding-left: 20px;
+}
+
+.summary-list li {
+  margin-bottom: 6px;
+}
+
+@media (max-width: 680px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+.field-group {border-radius:12px}
+.form-card,.summary-preview {margin-inline:auto}
+.summary-list li {overflow-wrap:anywhere}

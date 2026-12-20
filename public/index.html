@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f9f8">
+  <title>Explain a medical report | MedExplain Rural</title>
+  <link rel="icon" href="/assets/brand.svg">
+  <link rel="stylesheet" href="/index.css">
+  <link rel="stylesheet" href="/report.css">
+  <link rel="stylesheet" href="/chat.css">
+  <script type="module" src="/report.js"></script>
+</head>
+<body class="reader">
+  <a href="#main" class="skip-link" data-ur="مرکزی حصے پر جائیں">Skip to content</a>
+  <header class="top">
+    <div class="bar">
+      <a class="brand" href="/" dir="ltr"><img src="/assets/brand.svg" alt="" width="39" height="39">MedExplain<span>Rural</span></a>
+      <nav>
+        <button id="help-open" class="plain" aria-haspopup="dialog">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><path d="M9.4 9a2.65 2.65 0 1 1 4.2 2.3c-1.2.7-1.6 1.1-1.6 2.3m0 3v.2"/></svg>
+          <span data-ur="طریقہ کار">How it works</span>
+        </button>
+        <div class="switch" dir="ltr" role="group" aria-label="Language / زبان">
+          <button id="en" lang="en" aria-pressed="true">English</button>
+          <button id="ur" lang="ur" aria-pressed="false">اردو</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <noscript>Enable JavaScript in a current browser to preview and explain a report.</noscript>
+    <section id="start">
+      <h1 data-ur="اپنی میڈیکل رپورٹ سمجھیں">Understand your medical report</h1>
+      <p class="subtitle" data-ur="آسان الفاظ میں رپورٹ سمجھیں اور انگریزی یا اردو میں سوال پوچھیں۔">Get a simple explanation and ask questions in English or Urdu.</p>
+      <div class="surface">
+        <div id="drop">
+          <img src="/assets/report.svg" alt="" width="170" height="121" draggable="false">
+          <h2 data-ur="یہاں رپورٹ ڈالیں یا فائل چنیں">Drop your report here</h2>
+          <p class="file-types" dir="ltr">PDF, JPG, PNG, WebP <span>·</span> <span data-ur="زیادہ سے زیادہ ۱۲ ایم بی، ۶ صفحات">Up to 12 MB, 6 pages</span></p>
+          <input type="file" id="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp" hidden>
+          <button id="browse" class="button" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+            <span data-ur="فائل چنیں">Choose file</span>
+          </button>
+        </div>
+        <p class="privacy"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 6 5 9 8 11 3-2 8-5 8-11V5z"/><path d="m8.5 11.5 2.6 2.6 4.6-5"/></svg><span data-ur="پہلے فائل دیکھ کر اپنی ذاتی تفصیلات چھپائیں۔">Preview and hide personal details before you send.</span></p>
+      </div>
+      <p class="example"><span data-ur="رپورٹ موجود نہیں؟">No report handy?</span> <button id="example" class="plain" data-ur="نمونہ دیکھیں">Try a sample report</button> <span aria-hidden="true">→</span></p>
+    </section>
+
+    <section id="review" hidden>
+      <h1 tabindex="-1" data-ur="رپورٹ بھیجنے سے پہلے">Review before sending</h1>
+      <p class="subtitle" data-ur="ہر صفحے پر نام، پتہ، شناختی نمبر، بارکوڈ اور دیگر شناختی معلومات چھپائیں۔">Cover names, IDs, addresses and barcodes on every page. Keep test values visible.</p>
+      <div class="surface">
+        <div class="toolbar">
+          <div class="pages" dir="ltr">
+            <button id="prev" class="icon" aria-label="Previous page / پچھلا صفحہ">‹</button>
+            <span id="position" aria-live="polite"></span>
+            <button id="next" class="icon" aria-label="Next page / اگلا صفحہ">›</button>
+          </div>
+          <div class="tools">
+            <button id="zoom" class="plain" aria-pressed="false" data-ur="بڑا کریں">Zoom in</button>
+            <button class="secondary" id="cover" aria-pressed="false" data-ur="تفصیل چھپائیں">Hide details</button>
+            <button class="plain" id="undo" data-ur="واپس">Undo</button>
+          </div>
+        </div>
+        <p id="draw-hint" class="hint" hidden data-ur="چھپانے کے لیے انگلی یا ماؤس سے مستطیل بنائیں۔ پھر مکمل پر کلک کریں۔">Drag across an area to cover it. Choose Done to scroll again.</p>
+        <div class="sheet"><canvas id="preview" aria-label="Report preview / رپورٹ کا پیش منظر"></canvas></div>
+        <button class="secondary" id="continue" hidden data-ur="اگلا صفحہ دیکھیں">Review next page</button>
+        <div class="consent" id="agreement">
+          <p id="disclosure" data-ur="صرف یہاں نظر آنے والے صفحات گوگل جیمنائی کو بھیجے جائیں گے۔ یہ ایپ انہیں محفوظ نہیں کرتی۔ گوگل اپنی شرائط کے مطابق ڈیٹا رکھ سکتا ہے۔">All reviewed pages go to Google Gemini. This app does not save them. Google may retain data under its terms.</p>
+          <label><input id="approve" type="checkbox" autocomplete="off"><span data-ur="میں نے ذاتی تفصیلات ہٹا دی ہیں اور یہ صفحات وضاحت کے لیے بھیجنے پر رضامند ہوں۔">I’ve removed personal details and agree to send these pages for explanation.</span></label>
+        </div>
+        <div class="actions">
+          <button id="send" class="button" disabled data-ur="اردو میں سمجھائیں">Explain in English</button>
+          <button id="discard" class="plain" data-ur="فائل ہٹائیں">Remove file</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="busy" class="surface" hidden aria-live="polite">
+      <div class="spinner"></div>
+      <h2 id="progress" tabindex="-1"></h2>
+      <p id="progress-info"></p>
+      <button id="cancel" class="plain" data-ur="منسوخ کریں">Cancel</button>
+    </section>
+
+    <section id="result" hidden>
+      <p class="eyebrow" id="origin"></p>
+      <h1 tabindex="-1" id="result-title"></h1>
+      <button id="open-chat" type="button" class="plain" aria-controls="chat">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1-5a9 9 0 1 1 17-4Z"/><path d="M8 10.5h8M8 14h5"/></svg>
+        <span id="jump-label">Ask a question</span>
+      </button>
+      <div id="translation" hidden><p class="hint" data-ur="یہ وضاحت انگریزی میں ہے۔ اردو میں پڑھنے کے لیے صفحات دوبارہ بھیجیں۔">This explanation is in Urdu. Review and resend your pages for English.</p>
+        <button id="resend" class="secondary" data-ur="صفحات دوبارہ دیکھیں">Review pages again</button></div>
+      <article class="surface" id="output"></article>
+      <p class="caution" data-ur="اصل رپورٹ سے اعداد اور اکائیاں ملائیں۔ دوا یا علاج بدلنے سے پہلے ڈاکٹر سے بات کریں۔">Compare the numbers and units with your original report. Speak to a health professional before changing treatment.</p>
+      <section id="chat" aria-labelledby="chat-title" class="surface" hidden>
+        <div class="chat-top">
+          <h2 id="chat-title" tabindex="-1"></h2>
+          <div class="reply-choice">
+            <span id="reply-label">Reply in</span>
+            <div class="switch" dir="ltr" role="group" aria-labelledby="reply-label">
+              <button type="button" id="chat-en" lang="en" aria-pressed="true">English</button>
+              <button type="button" id="chat-ur" lang="ur" aria-pressed="false">اردو</button>
+            </div>
+          </div>
+        </div>
+        <p id="chat-hint"></p>
+        <div id="chat-log" role="log" aria-live="polite" aria-relevant="additions" aria-labelledby="chat-title" tabindex="0" hidden></div>
+        <div id="chat-starters"></div>
+        <p id="chat-status" role="status" hidden></p>
+        <form id="chat-form" autocomplete="off">
+          <textarea id="question" dir="auto" rows="2" maxlength="600" aria-describedby="chat-hint" spellcheck="false" autocomplete="off" required></textarea>
+          <button class="button" type="submit" id="ask" disabled>
+            <span id="ask-label">Send</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12 2.5 3 22 12 2.5 21 4 12Zm0 0h9"/></svg>
+          </button>
+          <button id="stop-chat" type="button" class="secondary" hidden>Stop</button>
+        </form>
+        <div class="chat-end">
+          <span id="chat-note"></span>
+          <button class="plain" id="clear-chat" type="button" hidden>Clear chat</button>
+        </div>
+      </section>
+      <div class="actions">
+        <button class="button" id="clear"></button>
+        <button class="secondary" id="print" data-ur="پرنٹ کریں">Print explanation</button>
+      </div>
+    </section>
+    <p class="error" id="error" hidden aria-live="assertive" tabindex="-1" role="alert"></p>
+  </main>
+  <footer class="bottom">
+    <p data-ur="مصنوعی ذہانت غلطی کر سکتی ہے۔ یہ طبی مشورہ نہیں ہے۔">AI can make mistakes. This tool is for education only.</p>
+    <nav>
+      <a href="/pages/html/results.html" data-ur="نمونہ ٹیسٹ">Test library</a>
+      <a href="/pages/html/community.html" data-ur="صحت کے مشورے">Health tips</a>
+      <a href="/formValidation/038_Haris.html" data-ur="ملاقات کی تیاری">Plan a visit</a>
+    </nav>
+  </footer>
+
+  <dialog id="help" aria-labelledby="help-title">
+    <h2 id="help-title" data-ur="رپورٹ کیسے سمجھیں؟">How it works</h2>
+    <ol>
+      <li data-ur="تحریری رپورٹ کی ایک صاف تصویر یا پی ڈی ایف چنیں۔ صرف ایک شخص کی رپورٹ استعمال کریں۔">Choose a clear PDF or photo of a written report for one person. The tool cannot interpret medical scans themselves.</li>
+      <li data-ur="ہر صفحے کو دیکھیں۔ ذاتی معلومات چھپانے کے لیے ان پر مستطیل بنائیں۔">Review each page. Use Hide details to draw solid boxes over personal information, or remove it before choosing the file.</li>
+      <li data-ur="زبان چنیں۔ منظوری کے بعد یہ ایپ صفحات کی تصویریں گوگل جیمنائی کو بھیجتی ہے۔">Choose a language and confirm. Only then will the app send images of the reviewed pages to Google Gemini.</li>
+      <li data-ur="رپورٹ کے بارے میں انگریزی یا اردو میں سوال پوچھیں۔ جیمنائی کو آپ کا سوال، رپورٹ کے نتائج اور پچھلے پانچ سوال جواب بھیجے جاتے ہیں۔ ذاتی معلومات نہ لکھیں۔">Ask a follow-up in English or Urdu. Gemini receives the extracted report text, your question and up to five recent exchanges. Leave out names and contact details.</li>
+      <li data-ur="اصل رپورٹ سے وضاحت ملائیں۔ سوالات ڈاکٹر سے پوچھیں اور پھر صفحہ صاف کریں۔">Check the explanation against the original. Ask a health worker about anything unclear. Clear the result when finished.</li>
+    </ol>
+    <p data-ur="صرف اجازت کے ساتھ رپورٹ بھیجیں۔ ایپ رپورٹ اور جواب ڈیٹابیس میں محفوظ نہیں کرتی۔ گوگل کی پرائیویسی کی شرائط لاگو ہوتی ہیں۔ مفت جیمنائی سروس پر حساس معلومات نہ بھیجیں۔">Use only a report you have permission to share. Google’s data handling terms apply. Never send sensitive information through a free Gemini account.</p>
+    <form method="dialog"><button class="button" data-ur="سمجھ گیا">Got it</button></form>
+  </dialog>
+</body>
+</html>

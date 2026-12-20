@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="/assets/brand.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explain a test | MedExplain Rural</title>
+  <link rel="stylesheet" href="../../index.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar-mount"></aside>
+
+    <main class="content" id="main">
+      <header class="page-top"><p>Explain a test</p></header>
+      <section>
+        <p class="eyebrow">Sample lab report</p>
+        <h1>What does this test mean?</h1>
+        <p>Explore a fictional result. For your own report, talk to a health worker.</p>
+      </section>
+      <div class="study">
+        <form id="explain" class="card">
+          <label for="test">Choose a lab test</label>
+          <select id="test" required></select>
+          <div class="specimen">
+            <span id="sample-label">Example result</span>
+            <strong id="value"></strong>
+            <span id="range"></span>
+          </div>
+          <label for="language">Explanation language / زبان</label>
+          <select id="language">
+            <option value="en">English</option>
+            <option value="ur" lang="ur">اردو</option>
+          </select>
+          <button class="button" id="submit" type="submit">Explain this test →</button>
+          <p class="small">Only this example and language go to the service. Gemini may generate a response that MongoDB saves for reuse.</p>
+        </form>
+        <section class="card answer" aria-live="polite">
+          <p id="source" class="eyebrow">Reading the numbers</p>
+          <div id="words">
+            <h2 id="heading" tabindex="-1"></h2>
+            <p id="meaning"></p>
+            <div id="ask" hidden>
+              <h3 id="ask-label"></h3>
+              <p id="question"></p>
+              <a class="button secondary" id="visit"></a>
+            </div>
+            <p class="small" id="notice"></p>
+          </div>
+          <a href="results.html">Browse the full sample report</a>
+        </section>
+      </div>
+      <footer id="footer-mount"></footer>
+    </main>
+  </div>
+  <script src="../../index.js"></script>
+  <script src="../../tests.js"></script>
+  <script type="module" src="../js/upload.js"></script>
+</body>
+</html>

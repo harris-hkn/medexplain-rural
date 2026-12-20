@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="/assets/brand.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visit Preparation Form | MedExplain Rural</title>
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="038_Haris.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar-mount"></aside>
+
+    <main class="content" id="main">
+      <header class="page-top">
+        <p>Visit Preparation Form</p>
+      </header>
+
+      <section>
+        <p class="eyebrow">Before you meet a health worker</p>
+        <h1>Prepare your visit summary</h1>
+        <p>Use fictional contact details to practise. Your summary stays on this page. Clear it before leaving a shared device.</p>
+      </section>
+
+      <section class="card form-card">
+        <div id="form-status-banner" class="form-banner" aria-live="polite"></div>
+
+        <form id="visit-form" novalidate>
+          <noscript>Enable JavaScript to preview a visit summary.</noscript>
+          <div class="form-grid">
+            <div class="field-group">
+              <label for="full-name">Full Name</label>
+              <input type="text" id="full-name" name="fullName" placeholder="e.g. Haris Khan" autocomplete="name">
+              <p class="hint">Letters and spaces only (3 to 50 characters).</p>
+              <p class="error-msg" id="full-name-error"></p>
+            </div>
+
+            <div class="field-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="e.g. haris@example.com" autocomplete="email">
+              <p class="hint">Used only to format your printable summary.</p>
+              <p class="error-msg" id="email-error"></p>
+            </div>
+
+            <div class="field-group">
+              <label for="phone">Mobile Phone Number</label>
+              <input type="text" id="phone" name="phone" placeholder="e.g. 0300-1234567">
+              <p class="hint">Format: 03XX-XXXXXXX (11 digits starting with 03).</p>
+              <p class="error-msg" id="phone-error"></p>
+            </div>
+
+            <div class="field-group">
+              <label for="age">Patient Age (Years)</label>
+              <input type="number" id="age" name="age" placeholder="e.g. 28" min="1" max="120">
+              <p class="hint">Whole number between 1 and 120.</p>
+              <p class="error-msg" id="age-error"></p>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="district">District</label>
+            <select id="district" name="district">
+              <option value="">-- Select your district --</option>
+              <option value="Islamabad">Islamabad</option>
+              <option value="Rawalpindi">Rawalpindi</option>
+              <option value="Karachi">Karachi</option>
+              <option value="Lahore">Lahore</option>
+              <option value="Peshawar">Peshawar</option>
+              <option value="Quetta">Quetta</option>
+            </select>
+            <p class="error-msg" id="district-error"></p>
+          </div>
+
+          <fieldset class="field-group radio-fieldset" id="visit-type-group">
+            <legend>Preferred Visit Type</legend>
+            <div class="radio-options">
+              <label class="choice-label">
+                <input type="radio" name="visitType" value="Rural Clinic">
+                Rural Clinic
+              </label>
+              <label class="choice-label">
+                <input type="radio" name="visitType" value="Community Health Worker">
+                Community Health Worker
+              </label>
+              <label class="choice-label">
+                <input type="radio" name="visitType" value="Telehealth Call">
+                Telehealth Call
+              </label>
+            </div>
+            <p class="error-msg" id="visit-type-error"></p>
+          </fieldset>
+
+          <div class="field-group">
+            <label for="notes">Main Question for the Health Worker (Optional)</label>
+            <textarea id="notes" name="notes" rows="3" placeholder="e.g. Ask about fasting blood sugar range..."></textarea>
+          </div>
+
+          <div class="field-group checkbox-group" id="consent-group">
+            <label class="choice-label">
+              <input type="checkbox" id="consent" name="consent">
+              I understand this is a classroom demonstration form and not medical emergency advice.
+            </label>
+            <p class="error-msg" id="consent-error"></p>
+          </div>
+
+          <div class="actions">
+            <button type="submit" disabled class="button">Validate &amp; Preview Summary</button>
+            <button type="reset" class="button secondary" id="reset-btn">Clear Form</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card summary-preview" id="summary-preview" hidden>
+        <h2>Prepared Visit Summary</h2>
+        <div id="summary-output"></div>
+      </section>
+
+      <footer id="footer-mount"></footer>
+    </main>
+  </div>
+
+  <script src="../index.js"></script>
+  <script src="038_Haris.js"></script>
+</body>
+</html>

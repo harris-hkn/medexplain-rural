@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="/assets/brand.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Common test words | MedExplain Rural</title>
+  <link rel="stylesheet" href="../../index.css">
+  <link rel="stylesheet" href="../css/results.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar-mount"></aside>
+
+    <main class="content" id="main">
+      <header class="page-top">
+        <p>Results</p>
+      </header>
+
+      <section>
+        <p class="eyebrow">Made-up examples for learning</p>
+        <h1>What do these test words mean?</h1>
+        <p>Filter, sort, and save test words to build a clear question list for your health worker. These are not your results.</p>
+      </section>
+
+      <p class="notice"><strong>These results are made up.</strong> No report has been read. Ranges belong to this example only. Your saved list clears when you leave this page.</p>
+
+      <div class="status-links" id="summary-cards" aria-label="Result categories summary"></div>
+
+      <section class="card controls-card" aria-label="Filter and sort test results">
+        <div class="controls-row">
+          <div class="filter-group" id="status-filter-buttons">
+            <button type="button" class="filter-btn active" data-status="all">All</button>
+            <button type="button" class="filter-btn" data-status="normal">In range</button>
+            <button type="button" class="filter-btn" data-status="below">Below range</button>
+            <button type="button" class="filter-btn" data-status="above">Above range</button>
+          </div>
+
+          <div class="input-group">
+            <label for="test-search">Search test name</label>
+            <input type="search" id="test-search" placeholder="e.g. Cholesterol, Sugar...">
+          </div>
+
+          <div class="input-group">
+            <label for="test-sort">Sort by</label>
+            <select id="test-sort">
+              <option value="default">Default order</option>
+              <option value="name-asc">Name (A–Z)</option>
+              <option value="name-desc">Name (Z–A)</option>
+              <option value="value-asc">Numeric value (Low to High)</option>
+              <option value="value-desc">Numeric value (High to Low)</option>
+              <option value="priority">Above range first</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <div class="results-workspace">
+        <section class="results-list-wrap" aria-label="Sample medical test items">
+          <div id="results-list"></div>
+        </section>
+
+        <aside class="card shortlist-panel" aria-label="Doctor visit shortlist">
+          <h2>Questions for your visit</h2>
+          <p class="small">Choose a test to add its question.</p>
+          <div class="shortlist-metrics" id="shortlist-metrics"></div>
+          <div id="shortlist-items"></div>
+        </aside>
+      </div>
+
+      <section class="card next-step">
+        <h2>Want to talk about your own report?</h2>
+        <p>Preview your PDF or photo, then request an explanation in English or Urdu.</p>
+        <div class="actions">
+          <a class="button" href="/">Explain your report</a>
+          <a class="button secondary" href="../../formValidation/038_Haris.html">Open Visit Preparation Form</a>
+        </div>
+      </section>
+
+      <footer id="footer-mount"></footer>
+    </main>
+  </div>
+
+  <script src="../../index.js"></script>
+  <script src="../../tests.js"></script>
+  <script src="../js/results.js"></script>
+</body>
+</html>

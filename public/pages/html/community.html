@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="/assets/brand.svg">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health tips | MedExplain Rural</title>
+  <link rel="stylesheet" href="../../index.css">
+  <link rel="stylesheet" href="../css/community.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar-mount"></aside>
+
+    <main class="content" id="main">
+      <header class="page-top">
+        <p>Health tips</p>
+      </header>
+
+      <section>
+        <p class="eyebrow">Everyday health information</p>
+        <h1>Small things to know about health</h1>
+        <p>Short examples for families and caregivers. Ask a health worker if you need advice about your own health.</p>
+      </section>
+
+      <div class="tip-controls" aria-label="Filter health tips">
+        <div class="topic-filter-buttons" id="topic-filter-buttons">
+          <button type="button" class="filter-chip active" data-topic="All">All topics</button>
+          <button type="button" class="filter-chip" data-topic="Nutrition">Nutrition</button>
+          <button type="button" class="filter-chip" data-topic="Mother & Child">Mother &amp; Child</button>
+          <button type="button" class="filter-chip" data-topic="Diabetes">Diabetes</button>
+          <button type="button" class="filter-chip" data-topic="First aid">First aid</button>
+          <button type="button" class="filter-chip" data-topic="Preventive Care">Preventive Care</button>
+        </div>
+        <div class="tip-search-wrap">
+          <label for="tip-search">Search tips</label>
+          <input type="search" id="tip-search" placeholder="Search e.g. iron, fever, burn...">
+        </div>
+      </div>
+
+      <div class="community-grid">
+        <div>
+          <div id="tips-list"></div>
+          <p class="small">These tips are general information. A health worker can advise you about your own health.</p>
+        </div>
+
+        <aside>
+          <section class="card">
+            <h2>Find a clinic</h2>
+            <p>Choose a district to look for clinics on Google Maps.</p>
+            <form action="https://www.google.com/maps/search/" method="get" target="_blank" rel="noopener noreferrer">
+              <input type="hidden" name="api" value="1">
+              <label for="district">District</label>
+              <select id="district" name="query">
+                <option value="clinics in Islamabad Pakistan">Islamabad</option>
+                <option value="clinics in Rawalpindi Pakistan">Rawalpindi</option>
+                <option value="clinics in Karachi Pakistan">Karachi</option>
+              </select>
+              <button class="button" type="submit">Search on Google Maps</button>
+            </form>
+            <p class="small">This opens Google Maps and needs internet. Please check clinic details before you travel.</p>
+          </section>
+
+          <section class="card" id="questions">
+            <h2>Prepare a question</h2>
+            <p>Write a question to take with you. It stays on this device and is not sent.</p>
+            <form action="community.html#questions" method="get">
+              <label for="question">What do you want to ask the health worker?</label>
+              <textarea id="question" rows="5" placeholder="Write your question here..."></textarea>
+              <button class="button secondary" type="reset">Clear question</button>
+            </form>
+            <p class="small">Want structured visit validation? Try the <a href="../../formValidation/038_Haris.html">Visit Preparation Form</a>.</p>
+          </section>
+        </aside>
+      </div>
+
+      <footer id="footer-mount"></footer>
+    </main>
+  </div>
+
+  <script src="../../index.js"></script>
+  <script src="../js/community.js"></script>
+</body>
+</html>

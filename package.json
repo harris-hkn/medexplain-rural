@@ -1,0 +1,28 @@
+{
+  "name": "medexplain-rural",
+  "version": "4.2.1",
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "node build.js",
+    "predev": "node build.js",
+    "dev": "node --env-file-if-exists=.env.local server.js",
+    "start": "npm run dev",
+    "test": "node --test test/api.test.js test/report.test.js test/chat.test.js",
+    "test:ui": "node test/browser.js",
+    "pretest:ui": "node build.js",
+    "test:live": "node --env-file-if-exists=.env.local test/live.js",
+    "test:site": "node test/site.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/noto-naskh-arabic": "5.3.1",
+    "mongodb": "^7.10.1",
+    "pdfjs-dist": "5.4.624"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1"
+  }
+}
